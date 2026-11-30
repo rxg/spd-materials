@@ -1,6 +1,6 @@
 ;; The first three lines of this file were inserted by DrRacket. They record metadata
 ;; about the language level of this file in a form that our tools can easily process.
-#reader(lib "htdp-intermediate-lambda-reader.ss" "lang")((modname m11-maze-4-way-path-starter) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #t)))
+#reader(lib "htdp-intermediate-lambda-reader.ss" "lang")((modname m11-maze-4-way-solvable-no-revisits-starter) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #t)))
 (require spd/tags)
 
 (@assignment lectures/m11-maze-4-way-solvable-no-revisits)
@@ -152,33 +152,14 @@ and delete or comment out the others.
 
 (define (solvable-no-revisits? m) #f) ;stub
 
-(@template-origin encapsulated try-catch genrec arb-tree accumulator)
+(@template-origin encapsulated genrec arb-tree accumulator)
 
 #;
 (define (solvable-no-revisits? m)
+  ;; trivial:   
+  ;; reduction: 
+  ;; argument:
   (local [(define rank (sqrt (length m)))	  
-
-          ;; trivial:   
-          ;; reduction: 
-          ;; argument:
-          
-          (define (fn-for-p p)
-            (cond [(solved? p) true]
-                  [else
-                   (fn-for-lop (next-ps p))]))
-
-          (define (fn-for-lop lop)
-            (cond [(empty? lop) false]
-                  [else
-                   (local [(define try (fn-for-p (first lop)))]
-                     (if (not (false? try))
-                         try
-                         (fn-for-lop (rest lop))))]))
-
-
-          ;; trivial:   
-          ;; reduction: 
-          ;; argument:
           
           (define (fn-for-p p p-wl)
             (cond [(solved? p) true]

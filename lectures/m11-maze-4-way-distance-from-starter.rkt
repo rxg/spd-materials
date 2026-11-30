@@ -167,7 +167,6 @@ CALLED distance-add1 in for you.
   ;; argument:
   (local [(define rank (sqrt (length m)))	  
           
-          ;; non tail-recursive
           (define (fn-for-p p)
             (cond [(solved? p) true]
                   [else
@@ -180,18 +179,6 @@ CALLED distance-add1 in for you.
                      (if (not (false? try))
                          try
                          (fn-for-lop (rest lop))))]))
-
-          ;; tail-recursive
-          (define (fn-for-p p p-wl)
-            (cond [(solved? p) true]
-                  [else
-                   (fn-for-lop (append (next-ps p) p-wl))]))
-
-          (define (fn-for-lop p-wl)
-            (cond [(empty? p-wl) false]
-                  [else
-                   (fn-for-p (first p-wl) (rest p-wl))]))
-
           
           (@htdd Distance)
           ;; Distance is one of:
