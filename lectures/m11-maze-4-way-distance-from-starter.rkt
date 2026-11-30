@@ -162,12 +162,12 @@ CALLED distance-add1 in for you.
 
 #;
 (define (distance-from m start end)
+  ;; trivial:   
+  ;; reduction: 
+  ;; argument:
   (local [(define rank (sqrt (length m)))	  
-
-          ;; trivial:   
-          ;; reduction: 
-          ;; argument:
           
+          ;; non tail-recursive
           (define (fn-for-p p)
             (cond [(solved? p) true]
                   [else
@@ -181,11 +181,7 @@ CALLED distance-add1 in for you.
                          try
                          (fn-for-lop (rest lop))))]))
 
-
-          ;; trivial:   
-          ;; reduction: 
-          ;; argument:
-          
+          ;; tail-recursive
           (define (fn-for-p p p-wl)
             (cond [(solved? p) true]
                   [else
@@ -197,27 +193,27 @@ CALLED distance-add1 in for you.
                    (fn-for-p (first p-wl) (rest p-wl))]))
 
           
-
+          (@htdd Distance)
           ;; Distance is one of:
           ;;  - false
           ;;  - Natural
           ;; interp. distance past start, where
           ;;    false means we have not yet passed start
           ;;    and natural n is the distance from start, including start
+
+          (@signature Distance -> Distance)
+          ;; increment dist if it is a number, otherwise remain false
           (define (distance-add1 dist)
             (cond [(false? dist) false]
                   [else (add1 dist)]))
           
-          
-          
-          ;; Pos -> Boolean          
+          (@signature Pos -> Boolean)
           ;; produce true if pos is at the lower right
           (define (solved? p)
             (and (= (pos-x p) (sub1 rank))
                  (= (pos-y p) (sub1 rank))))
 
-
-          ;; Pos -> (listof Pos)
+          (@signature Pos -> (listof Pos))
           ;; produce next possible positions based on maze geometry
           (define (next-ps p)
             (local [(define x (pos-x p))
