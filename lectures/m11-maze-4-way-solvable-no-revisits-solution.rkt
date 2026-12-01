@@ -113,31 +113,6 @@
 
 (@problem 1)
 
-#|
-
-In the following partially complete function design:
-
- - The next-ps function has been updated so to produce all valid
-   moves chosen from up, down, left, and right of the given position.
-
- - ONE set of templates for fn-for-p and fn-for-lop use ordinary recursion.
-
- - ONE set of templates for fn-for-p and fn-for-lop use tail recursion.
-
- - Neither set of templates have accumulators to prevent cycling.
-
-Complete the design of the function below. Note carefully that this 
-function produces true if the maze is solvable and false otherwise.
-Also note that this function must NEVER PASS THROUGH THE SAME POSITION
-TWICE.
-
-Start by figuring out what addtional accumulator(s) you need and then
-choose normal or tail recursion. Work with the right set of templates
-and delete or comment out the others.
-
-|#
-
-
 (@htdf solvable-no-revisits?)
 (@signature Maze -> Boolean)
 ;; produce true if maze is solvable, false otherwise

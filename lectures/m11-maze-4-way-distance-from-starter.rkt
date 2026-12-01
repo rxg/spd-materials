@@ -120,20 +120,15 @@ In the following partially complete function design:
  - The next-ps function has been updated to produce all valid
    moves chosen from up, down, left, and right of the given position.
 
- - ONE set of templates for fn-for-p and fn-for-lop uses ordinary recursion.
-
- - ONE set of templates for fn-for-p and fn-for-lop uses tail recursion.
-
- - Neither set of templates have accumulators to prevent cycling.
+ - the fn-for-p and fn-for-lop templates DO NOT have accumulators to prevent
+   cycling.
 
 Complete the design of the function below. Note carefully that this 
 function produces a natural if there is an acyclic path starting at 0,0 that
 first *passes through* start, and then passes through end. The natural is the
 number of steps from start to end.  If there is no such path it fails.
 
-Start by figuring out what additional accumulator(s) you need and then
-choose normal recursion or tail recursion. Work with the right set of templates
-and delete or comment out the others.
+Start by figuring out what additional accumulator(s) you need.
 
 NOTE THAT WE HAVE PUT A USEFUL DATA DEFINITION Distance AND A HELPER FUNCTION
 CALLED distance-add1 in for you.
