@@ -131,7 +131,7 @@
 (@template-origin encapsulated try-catch genrec arb-tree accumulator)
 
 (define (distance-from m start end)
-  ;; trivial: 1) reach end passing through (0,0)
+  ;; trivial: 1) reach end passing through start
   ;;          2) reach a previous position on the current path
   ;; reduction: all valid and acyclic positions among down, right, up, left
   ;; argument:  maze is finite, so there are finite acyclic paths
