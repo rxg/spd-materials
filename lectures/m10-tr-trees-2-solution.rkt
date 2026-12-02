@@ -81,7 +81,8 @@
 ;;          as precise as possible.
 ;;
 (define (foo t0)
-  ;; path is ???
+  ;; path is (listof Integer)
+  ;; numbers of nodes along the path from t0 to t, in reverse order
   (local [(define (fn-for-t t path)
             (local [(define number (node-number t))  ;unpack the fields
                     (define subs (node-subs t))]     ;for convenience
@@ -130,8 +131,13 @@
 (define (bar t0)
   ;; t-wl is (listof Tree); worklist of Trees to visit
   ;;                        unvisited direct subs of visited trees
-  ;; visited is ???
-  ;; rsf is ???
+  ;; visited is (listof Integer)
+  ;; numbers of nodes visited during tail-recursive traversal of t0 before t,
+  ;; in reverse order
+  ;;
+  ;; rsf is (listof (list Integer (listof Integer))
+  ;; reverse-order list of nodes visited, each paird with the list of nodes
+  ;; visited during tail-recursive traversal from t0, in traversal order
   (local [(define (fn-for-t t t-wl visited rsf)
             (local [(define number (node-number t))  ;unpack the fields
                     (define subs (node-subs t))]     ;for convenience
