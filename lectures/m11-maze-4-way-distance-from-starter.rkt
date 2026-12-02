@@ -163,7 +163,7 @@ CALLED distance-add1 in for you.
   (local [(define rank (sqrt (length m)))	  
           
           (define (fn-for-p p)
-            (cond [(solved? p) true]
+            (cond [(<trivial?> p) (... p)]
                   [else
                    (fn-for-lop (next-ps p))]))
 
@@ -215,5 +215,5 @@ CALLED distance-add1 in for you.
           (define (maze-ref m p)
             (list-ref m (+ (pos-x p) (* rank (pos-y p)))))]
     
-    (fn-for-p (make-pos 0 0) ...)))
+    (fn-for-p (make-pos 0 0))))
 
