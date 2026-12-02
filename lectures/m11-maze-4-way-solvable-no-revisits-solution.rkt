@@ -129,10 +129,11 @@
 (@template-origin encapsulated genrec arb-tree accumulator)
 
 (define (solvable-no-revisits? m)
-  ;; trivial: 1) reach bottom right corner;
-  ;;          2) reach previously visited
-  ;; reduction: moves down and right, up, or left when possible,
-  ;;            and when not previously revisited
+  ;; trivial: reaches bottom right corner
+  ;; reduction:
+  ;; 1) if previously visited, p-wl is next problems
+  ;; 2) if not previously visited, add down, right, up, and left moves
+  ;;    (when possible) to p-wl
   ;; argument:  maze is finite, and positions are not revisited,
   ;;            so moving will eventually
   ;;            reach trivial case or run out of positions to visit
@@ -147,9 +148,11 @@
 
           (define (fn-for-p p p-wl visited)
             (cond [(solved? p) true]
-                  [(member? p visited) (fn-for-lop p-wl visited)]
                   [else
-                   (fn-for-lop (append (next-ps p) p-wl) (cons p visited))]))
+                   (if (member? p visited)
+                       (fn-for-lop p-wl visited)
+                       (fn-for-lop (append (next-ps p) p-wl)
+                                   (cons p visited)))]))
 
           (define (fn-for-lop p-wl visited)
             (cond [(empty? p-wl) false]
