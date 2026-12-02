@@ -1,6 +1,6 @@
 ;; The first three lines of this file were inserted by DrRacket. They record metadata
 ;; about the language level of this file in a form that our tools can easily process.
-#reader(lib "htdp-intermediate-lambda-reader.ss" "lang")((modname m10-tr-trees-2) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #t)))
+#reader(lib "htdp-intermediate-lambda-reader.ss" "lang")((modname m10-tr-trees-2-starter) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #t)))
 (require spd/tags)
 (@assignment lectures/m10-tr-trees)
 
@@ -53,23 +53,16 @@
 
 (@problem 1)
 
-(@htdf foo)
+(@htdf foo) ;this function is intentionally poorly named
 
 (@signature Tree -> (listof (list Integer (listof Integer))))
-;; produce pairs showing what path is at each subtree
+;; <purpose intentionally elided>
 (check-expect (foo L1)
               (list (list 30 (list 30))))
 (check-expect (foo M1)
               (list (list 20 (list 20))
                     (list 30 (list 20 30))))
 
-(check-expect (foo TOP1)
-              (list (list 10 (list 10))
-                    (list 20 (list 10 20))
-                    (list 30 (list 10 20 30))
-                    (list 40 (list 10 40))
-                    (list 50 (list 10 40 50))
-                    (list 60 (list 10 40 60))))
 
 (@template-origin Tree (listof Tree) accumulator)
 
@@ -99,10 +92,10 @@
 
 (@problem 2)
 
-(@htdf bar)
+(@htdf bar) ;this function is intentionally poorly named
 
 (@signature Tree -> Boolean)
-;; produce pairs showing what visited is at each subtree
+;; <purpose intentionally elided>
 (check-expect (bar L1)
               (list (list 30 (list 30))))
 (check-expect (bar M1)
@@ -110,13 +103,6 @@
                (list 20 (list 20))
                (list 30 (list 20 30))))
 
-(check-expect (bar TOP1)
-              (list (list 10 (list 10))
-                    (list 20 (list 10 20))
-                    (list 30 (list 10 20 30))
-                    (list 40 (list 10 20 30 40))
-                    (list 50 (list 10 20 30 40 50))
-                    (list 60 (list 10 20 30 40 50 60))))
 
 (@template-origin Tree (listof Tree) accumulator)
 
@@ -148,41 +134,3 @@
     (fn-for-t t0 empty empty empty)))
 
 
-
-
-#|
-;;
-;; Which function passes this test?
-;;
-
-(check-expect (??? TOP1)
-              (list (list 10 (list 10))
-                    (list 20 (list 10 20))
-                    (list 30 (list 10 20 30))
-                    (list 40 (list 10 40))
-                    (list 50 (list 10 40 50))
-                    (list 60 (list 10 40 60))))
-
-;; A) foo
-;; B) bar
-;; C) neither
-
-
-;;
-;; Which function passes this test?
-;;
-
-(check-expect (??? TOP1)
-              (list (list 10 (list 10))
-                    (list 20 (list 10 20))
-                    (list 30 (list 10 20 30))
-                    (list 40 (list 10 20 30 40))
-                    (list 50 (list 10 20 30 40 50))
-                    (list 60 (list 10 20 30 40 50 60))))
-
-
-;; A) foo
-;; B) bar
-;; C) neither
-
-|#
