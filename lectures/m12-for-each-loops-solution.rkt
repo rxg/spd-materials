@@ -1,6 +1,6 @@
 ;; The first three lines of this file were inserted by DrRacket. They record metadata
 ;; about the language level of this file in a form that our tools can easily process.
-#reader(lib "htdp-advanced-reader.ss" "lang")((modname for-each-loops-solution) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #t #t none #f () #t)))
+#reader(lib "htdp-advanced-reader.ss" "lang")((modname m12-for-each-loops-solution) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #t #t none #f () #t)))
 ;;234567890123456789012345678901234567890123456789012345678901234
 ;;|<--           64 columns wide for projection              -->|
 
@@ -203,8 +203,17 @@
                 lox)
       (... acc))))
 
+;; NOTE:
+;; The full-fledged Racket programming language has a built-in
+;; looping construct called for, that does exactly the same thing as
+;; passing a λ to for-each, but makes things a bit more succinct.
+;; Using for, we could replace the for-each above with the following:
+#;
+(for ([x lox])
+  (set! acc (... x acc)))
 
-
+;; this notation says "for each element x of lox, execute the set! for
+;; its side-effects.  A little easier to read, but nothing new!
 
 
 ;; Problem:
@@ -277,23 +286,23 @@
 (define (sequence? lon0) false) ;stub
 
 #;
-(define (sequence? lon)
+(define (sequence? lon0)
   ;; acc is <Type> ; <invariant> 
   (local [(define acc ...)]
     (begin
       (for-each (λ (n)
                   (set! acc (... n acc)))
-                lon)
+                lon0)
       (... acc))))
 
 
-(define (sequence? lon)
-  (if (empty? lon)
+(define (sequence? lon0)
+  (if (empty? lon0)
       true
       ;; prev is Natural ; the element of lon0 immediately before n
       ;; rsf is Boolean
       ;; true if every element of lon0 before n is in sequence, else false
-      (local [(define prev (first lon))
+      (local [(define prev (first lon0))
               (define rsf true)]
         (begin
           (for-each (λ (n)
@@ -301,7 +310,7 @@
                         (begin
                           (set! prev n)
                           (set! rsf (and (= n (add1 old-prev)) rsf)))))
-                    (rest lon))
+                    (rest lon0))
           rsf))))
 
 
