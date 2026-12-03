@@ -157,20 +157,25 @@ def solve(m):
     todo = [Pos(0,0)]
     paths = [[]]
     
-    while(len(todo) != 0):
-        # analogous to (solve-p (first todo) (first paths) ...)
+    while(len(todo) != 0):  # checks if todo is empty: if not, run the body
+        # next two lines are analogous to
+        # (define p^ (first todo))
+        # (define path^ (first paths))
+        # (define todo^ (rest todo))
+        # (define paths^ (rest paths))
+        # but using mutable accumulators
         p = todo.pop(0)
         path = paths.pop(0)
         
         if isSolved(m,p):
             return path + [p]
         elif p in path:
-            # next line is analogous to (solve--todo todo paths)
+            # next line is analogous to (solve--todo todo^ paths^)
             continue  
         else:
             ps = nextPs(m,p)
             newPath = path + [p]
-            # next 3 lines are analogous to (solve--todo (append ps todo) ...)
+            # next 3 lines are analogous to (solve--todo (append ps todo^) ...)
             todo = ps + todo
             paths = nCopies(len(ps),newPath) + paths
             continue
