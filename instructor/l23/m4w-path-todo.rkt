@@ -195,8 +195,8 @@
 (define (next-ps m p)
   (local [(define x (pos-x p))
           (define y (pos-y p))
-          ;; Pos -> Boolean
-          ;;(@template Pos)
+          (@signature Pos -> Boolean)
+          (@template-origin Pos)
           (define legal-pos?
             (lambda (p1)
               (and (<= 0 (pos-x p1) (sub1 (maze-length m)))  ;legal x
