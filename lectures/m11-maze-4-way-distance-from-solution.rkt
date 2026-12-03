@@ -248,7 +248,7 @@
           ;; produce the 0-based position of p in lop
           ;; CONSTRAINT: p is in lop
           (define (position-of p lop)
-            (cond [(empty? p) (error "p was not in lop")]
+            (cond [(empty? lop) (error "p was not in lop")]
                   [else
                    (if (equal? p (first lop))
                        0
