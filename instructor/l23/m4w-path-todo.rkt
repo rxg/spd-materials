@@ -141,6 +141,7 @@
 ;; argument: the longest possible acyclic path in a maze is
 ;;           finite, and the number of paths is finite, and
 ;;           we at most try each possible path once	  
+#;
 (define (solve m)
   ;; path (listof Pos)
   ;; the path taken from (0,0) to p
@@ -157,17 +158,54 @@
                        (local [(define ps (next-ps m p))
                                (define new-path (append path (list p)))]
                          (solve--todo (append ps todo)
-                                     (append (n-copies (length ps) new-path)
-                                             paths))))]))
+                                      (append (n-copies (length ps) new-path)
+                                              paths))))]))
           
           (define (solve--todo todo paths)
             (cond [(empty? todo) false]
                   [else
                    (solve--p (first todo)
-                            (first paths)
-                            (rest todo)
-                            (rest paths))]))]
+                             (first paths)
+                             (rest todo)
+                             (rest paths))]))]
     (solve--todo (list (make-pos 0 0)) (list empty))))
+
+;; the following version squishes solve--p into solve--todo to form one
+;; tail-recursive function, which translates almost directly into a while loop
+;; in Python
+(define (solve m)
+  ;; path (listof Pos)
+  ;; the path taken from (0,0) to p
+  ;; todo is (listof Pos)
+  ;; work to do
+  ;; paths is (listof (listof Pos))
+  ;; the path corresponding to each entry in todo
+  ;; CONSTRAINT: todo and paths must be the same length
+  (local [(define (solve--todo todo paths)
+            (cond [(empty? todo) false]
+                  [else
+                   ;the following inlines the result of calling solve--p
+                   ;so we no longer have mutual recursion, just one big function:
+                   #;
+                   (solve--p (first todo)
+                             (first paths)
+                             (rest todo)
+                             (rest paths))
+                   (local [(define p^ (first todo))
+                           (define path^ (first paths))
+                           (define todo^ (rest todo))
+                           (define paths^ (rest paths))]
+                     (cond [(solved? m p^) (append path^ (list p^))]
+                           [else
+                            (if (member? p^ path^)
+                                (solve--todo todo^ paths^)
+                                (local [(define ps (next-ps m p^))
+                                        (define new-path (append path^ (list p^)))]
+                                  (solve--todo (append ps todo^)
+                                               (append (n-copies (length ps) new-path)
+                                                       paths^))))]))]))]
+    (solve--todo (list (make-pos 0 0)) (list empty))))
+
 
 
 (@htdf solved?)
